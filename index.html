@@ -397,7 +397,7 @@
   .empty .big{font-family:"Anton",sans-serif; text-transform:uppercase; font-size:28px; line-height:1.05; margin:0 0 10px}
   .empty p{color:var(--muted); line-height:1.6; max-width:48ch; margin:0 auto 18px}
 
-  /* ---------- Reading order ---------- */
+  /* ---------- Timeline spine ---------- */
   .spine{position:relative; margin:8px 0 0 27px; border-left:3.5px solid var(--line)}
   .stop{position:relative; padding:0 0 30px 34px}
   .stop:last-child{padding-bottom:6px}
@@ -766,6 +766,89 @@
     .modal-actions .btn{flex:1 1 auto}
   }
 
+  /* ---------- Timeline sub-tabs ---------- */
+  .tl-tabs{
+    display:flex; align-items:flex-end; gap:10px;
+    border-bottom:3.5px solid var(--line); margin:30px 0 0;
+  }
+  .tl-tab{
+    appearance:none; border:2.5px solid var(--line); border-bottom:0;
+    background:transparent; color:var(--ink); text-align:left; min-width:0;
+    display:flex; flex-direction:column; gap:3px; justify-content:flex-end;
+    transition:background .12s ease, color .12s ease;
+  }
+  .tl-tab-primary{flex:1.8 1 0; padding:18px 20px 15px}
+  .tl-tab-secondary{
+    flex:1 1 0; padding:10px 14px 9px;
+    background:repeating-linear-gradient(45deg, transparent 0 8px, var(--chip) 8px 10px);
+  }
+  .tl-kicker{
+    font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600;
+    letter-spacing:.13em; text-transform:uppercase; opacity:.78; line-height:1.4;
+  }
+  .tl-tab-primary .tl-name{
+    font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:clamp(25px,5.5vw,38px); line-height:1; letter-spacing:.01em;
+  }
+  .tl-tab-secondary .tl-name{
+    font-family:"IBM Plex Mono",monospace; font-weight:600; text-transform:uppercase;
+    font-size:13px; line-height:1.3; letter-spacing:.06em;
+  }
+  .tl-sub{font-size:13px; font-weight:600; color:var(--muted); line-height:1.35}
+  .tl-tab-secondary .tl-sub{font-size:11.5px}
+  .tl-tab[aria-selected="true"]{background:var(--ink); color:var(--paper)}
+  .tl-tab[aria-selected="true"] .tl-sub{color:var(--paper); opacity:.82}
+  .tl-tab[aria-selected="false"]:hover{text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px}
+  .tl-panel{padding-top:22px}
+  .tl-panel[hidden]{display:none}
+  .tl-panel:focus-visible{outline:3px solid var(--ink); outline-offset:4px}
+  .tl-intro{
+    border:2px solid var(--line); padding:14px 16px; margin:0 0 30px;
+    line-height:1.65; font-size:15.5px; color:var(--muted); max-width:72ch;
+    background:repeating-linear-gradient(45deg, transparent 0 9px, var(--chip) 9px 10px);
+  }
+  .tl-intro strong{color:var(--ink)}
+  .era{position:relative; padding:4px 0 30px 34px}
+  .era::before{
+    content:""; position:absolute; left:-11px; top:11px; width:13px; height:13px;
+    background:var(--paper); border:3px solid var(--line); transform:rotate(45deg);
+  }
+  .era-label{
+    display:inline-flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline;
+    background:var(--ink); color:var(--paper); padding:9px 16px; transform:rotate(-1deg);
+  }
+  .era-label b{
+    font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:22px; line-height:1; letter-spacing:.04em;
+  }
+  .era-label span{
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600;
+    letter-spacing:.1em; text-transform:uppercase; opacity:.85;
+  }
+  .placement{
+    display:flex; flex-wrap:wrap; gap:5px 12px; align-items:center;
+    width:fit-content; max-width:100%; margin:11px 0 0; padding:7px 12px;
+    border:2px solid var(--line);
+    font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600;
+    letter-spacing:.06em; text-transform:uppercase; line-height:1.55;
+  }
+  .placement span{background:var(--ink); color:var(--paper); padding:2px 8px}
+  .stop.is-soon h3{color:var(--ink)}
+  @media (max-width:560px){
+    .tl-tabs{gap:7px}
+    .tl-tab-primary{flex:2.1 1 0; padding:14px 13px 12px}
+    .tl-tab-primary .tl-name{font-size:22px; letter-spacing:0}
+    .tl-tab-secondary{padding:9px 10px 8px}
+    .tl-kicker{font-size:8.5px; letter-spacing:.09em}
+    .tl-tab-secondary .tl-name{font-size:10.5px}
+    .tl-sub{font-size:11.5px}
+    .tl-tab-secondary .tl-sub{font-size:10.5px}
+    .era{padding-left:30px}
+    .era-label{padding:8px 12px}
+    .era-label b{font-size:19px}
+    .stop{padding-left:30px}
+  }
+
 </style>
 </head>
 <body>
@@ -805,7 +888,7 @@
   <div class="wrap" id="tabs">
     <button type="button" data-jump-latest><span>★ Latest</span><small>Newest issue</small></button>
     <button type="button" data-view="catalog" aria-pressed="true">Catalog<small>Search &amp; filter</small></button>
-    <button type="button" data-view="order" aria-pressed="false">Order<small>Start to now</small></button>
+    <button type="button" data-view="timeline" aria-pressed="false">Timeline<small>Story order</small></button>
     <button type="button" data-view="people" aria-pressed="false">Characters<small>Who&rsquo;s who</small></button>
     <button type="button" data-view="files" aria-pressed="false">Files<small>In-world teasers</small></button>
     <button type="button" data-view="universe" aria-pressed="false">Universe<small>The world</small></button>
@@ -850,7 +933,7 @@
         <div class="field"><label for="f-access">Access</label><select id="f-access"></select></div>
         <div class="field"><label for="f-sort">Sort by</label>
           <select id="f-sort">
-            <option value="order">Reading order</option>
+            <option value="order">Release order</option>
             <option value="newest">Newest first</option>
           </select>
         </div>
@@ -871,7 +954,7 @@
     <div class="start" id="start-here">
       <div class="rule"><span>★ New reader</span></div>
       <h2>Start Here</h2>
-      <p class="lede">Three steps, in order, no thinking required. That is the whole universe so far, in the order it wants to be read.</p>
+      <p class="lede">Three steps, in order, no thinking required. New readers still start with <strong>ICON #1</strong>. The chapters that sit before it on the Timeline are oncoming, not homework.</p>
       <div class="start-steps">
         <article class="step">
           <span class="step-tab">Step 01</span><div class="step-no" aria-hidden="true">1</div>
@@ -892,15 +975,38 @@
           <div class="actions"><button type="button" class="btn small" data-goto="files">Read the Files →</button></div>
         </article>
       </div>
+      <div class="actions" style="margin-top:20px"><button type="button" class="btn ghost" data-goto="timeline">■ See the Timeline →</button><span class="read-note">Chronological first · Release Order inside</span></div>
     </div>
   </section>
 
-  <!-- ============ READING ORDER ============ -->
-  <section class="view" id="view-order" aria-label="Reading order">
+  <!-- ============ TIMELINE ============ -->
+  <section class="view" id="view-timeline" aria-label="Timeline">
     <div class="rule"><span>■ Main Timeline</span></div>
-    <h2>Reading Order</h2>
-    <p class="lede">One line, start to now. <strong>ICON</strong> in order, from #1 to the latest issue. Then <strong>The Lure</strong> begins Sat, Dec 26, 2026, after ICON #5: four Saturday chapters, titles and dates below.</p>
-    <div id="spine"></div>
+    <h2>Timeline</h2>
+    <p class="lede">One line, main timeline only. <strong>Chronological</strong> is the order it happens in the story. <strong>Release Order</strong>, the smaller tab, is the order the chapters actually dropped.</p>
+
+    <div class="tl-tabs" role="tablist" aria-label="Timeline order">
+      <button type="button" class="tl-tab tl-tab-primary" role="tab" id="tab-chrono" aria-controls="panel-chrono" aria-selected="true" tabindex="0">
+        <span class="tl-kicker">■ Main timeline · Default</span>
+        <span class="tl-name">Chronological</span>
+        <span class="tl-sub">How it happened</span>
+      </button>
+      <button type="button" class="tl-tab tl-tab-secondary" role="tab" id="tab-release" aria-controls="panel-release" aria-selected="false" tabindex="-1">
+        <span class="tl-kicker">◷ Also on file</span>
+        <span class="tl-name">Release Order</span>
+        <span class="tl-sub">How it dropped</span>
+      </button>
+    </div>
+
+    <div class="tl-panel" id="panel-chrono" role="tabpanel" aria-labelledby="tab-chrono" tabindex="0">
+      <p class="tl-intro"><strong>The Lure #1&ndash;#3 happen before ICON #1.</strong> ICON runs in the present day, The Lure #4 lands after ICON #4 and before ICON #5, and Blood In Sweets closes the line so far. Oncoming files show their title and date only, until they drop.</p>
+      <div id="spine-chrono"></div>
+    </div>
+
+    <div class="tl-panel" id="panel-release" role="tabpanel" aria-labelledby="tab-release" tabindex="0" hidden>
+      <p class="tl-intro">How readers got it: <strong>ICON #1&ndash;#5 first</strong>, then The Lure #1&ndash;#4 on four Saturdays, Dec 26, 2026 to Jan 16, 2027. Same files as the Chronological tab, filed by drop date instead of story date.</p>
+      <div id="spine-release"></div>
+    </div>
   </section>
 
   <!-- ============ CHARACTERS ============ -->
@@ -1473,26 +1579,95 @@ Object.keys(F).forEach(function(k){
 });
 $("#clear").addEventListener("click", clearFilters);
 
-/* ---------------- reading order ---------------- */
+/* ---------------- timeline ----------------
+   Main timeline only, filed two ways. Both orders are written out
+   issue by issue so a placement never shifts by accident:
+   Chronological puts The Lure #1-#3 before ICON #1 and The Lure #4
+   in the present day, after ICON #4 and before ICON #5. Release
+   Order is the drop order, ICON #1-#5 then The Lure #1-#4.
+   Oncoming stops render title, date and status only. */
+var CHRONOLOGICAL = [
+  ["The Lure",1], ["The Lure",2], ["The Lure",3],
+  ["ICON",1], ["ICON",2], ["ICON",3], ["ICON",4],
+  ["The Lure",4],
+  ["ICON",5]
+];
+var RELEASE_ORDER = [
+  ["ICON",1], ["ICON",2], ["ICON",3], ["ICON",4], ["ICON",5],
+  ["The Lure",1], ["The Lure",2], ["The Lure",3], ["The Lure",4]
+];
 (function(){
-  var main = inOrder(CATALOG.issues.filter(function(i){ return i.timeline==="main"; }));
-  $("#spine").innerHTML = '<div class="spine">' + main.map(function(it, idx){
-    var soon = it.access==="soon";
-    var breakHTML = (idx > 0 && it.series !== main[idx-1].series)
-      ? '<div class="spine-break"><span class="stamp stamp-soon">▣ '+it.series+' begins '+(it.release ? it.release.split(" · ")[0] : fmtDate(it.date))+'</span></div>'
-      : "";
-    return breakHTML + '<div class="stop'+(soon?" is-soon":"")+'">'
-      + '<span class="dot" aria-hidden="true">'+it.order+'</span>'
-      + '<p class="kicker" style="margin:0">'+label(it)+(it.order===1?" · Start here":"")+'</p>'
+  function lookup(ref){
+    for (var i=0;i<CATALOG.issues.length;i++){
+      var it = CATALOG.issues[i];
+      if (it.series === ref[0] && it.issue === ref[1] && it.timeline === "main") return it;
+    }
+    return null;
+  }
+  function eraHTML(shape, name, note){
+    return '<div class="era"><span class="era-label"><b>'+shape+' '+name+'</b><span>'+note+'</span></span></div>';
+  }
+  function stopHTML(it, idx, total, mode){
+    var soon = it.access === "soon";
+    var flag = "";
+    if (mode === "chrono" && it.series === "ICON" && it.issue === 1) flag = " · ★ New readers start here";
+    if (mode === "release" && idx === 0) flag = " · ★ Start here";
+    var placement = (mode === "chrono" && it.series === "The Lure" && it.issue === 4)
+      ? '<p class="placement"><span>■ Present day</span> After ICON #4 · Before ICON #5</p>' : "";
+    var meta = soon
+      ? "▣ Oncoming · "+(it.release || fmtDate(it.date))
+      : "✓ Public · Free · "+fmtDate(it.date)
+        + (it.characters.length ? " · "+it.characters.map(function(id){ return character(id).name.split(" /")[0]; }).join(", ") : "")
+        + ((it.locations||[]).length ? "<br>◎ "+it.locations.map(function(id){ return place(id).name; }).join(" · ") : "");
+    return '<div class="stop'+(soon ? " is-soon" : "")+'" data-stop="'+label(it)+'">'
+      + '<span class="dot" aria-hidden="true">'+(idx+1)+'</span>'
+      + '<p class="kicker" style="margin:0">Stop '+(idx+1)+' of '+total+' · '+label(it)+flag+'</p>'
       + '<h3>'+(it.title || "Coming Soon")+'</h3>'
-      + '<p class="meta">'+(soon ? "▣ Oncoming · "+(it.release||fmtDate(it.date)) : fmtDate(it.date)+" · ✓ Free")
-      + (it.characters.length ? " · "+it.characters.map(function(id){ return character(id).name.split(" /")[0]; }).join(", ") : "")
-      + ((it.locations||[]).length ? "<br>◎ "+it.locations.map(function(id){ return place(id).name; }).join(" · ") : "")
-      + '</p>'
-      + summaryHTML(it)
-      + readHTML(it,true)
+      + '<p class="meta">'+meta+'</p>'
+      + placement
+      + (soon ? "" : summaryHTML(it) + readHTML(it,true))
       + '</div>';
-  }).join("") + '</div>';
+  }
+  function spineHTML(refs, mode){
+    var list = refs.map(lookup).filter(Boolean);
+    return '<div class="spine">' + list.map(function(it, idx){
+      var era = "";
+      if (mode === "chrono"){
+        if (idx === 0) era = eraHTML("◇", "Before ICON", "The Lure #1–#3");
+        if (it.series === "ICON" && it.issue === 1) era = eraHTML("■", "Present Day", "ICON begins");
+      } else {
+        if (idx === 0) era = eraHTML("■", "ICON", "✓ Out now · Free on Ko-fi");
+        if (it.series === "The Lure" && it.issue === 1) era = eraHTML("▣", "The Lure", "◷ Begins Sat, Dec 26, 2026");
+      }
+      return era + stopHTML(it, idx, list.length, mode);
+    }).join("") + '</div>';
+  }
+  $("#spine-chrono").innerHTML = spineHTML(CHRONOLOGICAL, "chrono");
+  $("#spine-release").innerHTML = spineHTML(RELEASE_ORDER, "release");
+
+  /* Sub-tabs: Chronological is the big default, Release Order the
+     smaller one. Arrow keys, Home and End move between them. */
+  var tabs = [$("#tab-chrono"), $("#tab-release")];
+  function select(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener("click", function(){ select(tab, false); });
+    tab.addEventListener("keydown", function(e){
+      var next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(idx+1) % tabs.length];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(idx-1+tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length-1];
+      if (next){ e.preventDefault(); select(next, true); }
+    });
+  });
 })();
 
 /* ---------------- characters & factions ---------------- */
@@ -1759,7 +1934,7 @@ function issueCardHTML(it){
     + '<div><span class="no">'+label(it)+'</span>'
     + (it.order===1 ? '<span class="start-here">Start here</span>' : '')
     + '<h3>'+(it.title || "Coming Soon")+'</h3>'
-    + '<p class="meta">'+(soon ? (it.release||fmtDate(it.date))+" · Ko-fi" : fmtDate(it.date)+" · Reading order #"+it.order)+'</p>'
+    + '<p class="meta">'+(soon ? (it.release||fmtDate(it.date))+" · Ko-fi" : fmtDate(it.date)+" · Release order #"+it.order)+'</p>'
     + summaryHTML(it)
     + badgesHTML(it) + tagsHTML(it) + readHTML(it,true)
     + '</div></article>';
@@ -1814,7 +1989,7 @@ function renderSeriesPage(s){
       + '<div><span>Home turf</span><b>◎ Louisiana, in and around New Orleans</b></div>'
       + '</div>'
       + '<div class="actions"><a class="btn" href="'+out[0].url+'" target="_blank" rel="noopener">Start with '+label(out[0])+', free ↗</a>'
-      + '<button type="button" class="btn ghost" data-goto="order">Reading order →</button></div>'
+      + '<button type="button" class="btn ghost" data-goto="timeline">■ Timeline →</button></div>'
       + '</div></div>'
       + '<div class="barcode" aria-hidden="true"></div>'
       + '<div class="series-section"><div class="rule"><span>▣ Inside the folder</span></div>'
@@ -1994,8 +2169,9 @@ function route(){
     var s = seriesBySlug(m[1]);
     if (s){ renderSeriesPage(s); return; }
   }
-  var v = h.match(/^#\/(catalog|order|people|files|universe)$/);
-  show(v ? v[1] : "catalog", false);
+  var v = h.match(/^#\/(catalog|timeline|order|people|files|universe)$/);
+  /* #/order was the old Reading Order hash; it lands on the Timeline. */
+  show(v ? (v[1] === "order" ? "timeline" : v[1]) : "catalog", false);
   if (!v && h) window.scrollTo(0,0);
 }
 window.addEventListener("popstate", route);
